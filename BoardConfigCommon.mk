@@ -41,6 +41,7 @@ BOARD_HAS_MTK_HARDWARE := true
 # AB
 AB_OTA_UPDATER := true
 
+# Kernel Offset
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
 BOARD_BOOTIMG_HEADER_VERSION := 2
 BOARD_KERNEL_PAGESIZE := 2048
@@ -153,6 +154,7 @@ TW_INCLUDE_FASTBOOTD := true
 # Tools Exlcude
 TW_EXCLUDE_APEX := true
 TW_EXCLUDE_DEFAULT_USB_INIT := true
+TW_EXCLUDE_ENCRYPTED_BACKUPS := false
 
 # TWRP Configuration
 TW_THEME := portrait_hdpi
@@ -168,7 +170,7 @@ TW_NO_FASTBOOT_BOOT := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
 TW_HAS_MOUSE_CURSOR := true
-TW_USE_MTK_USB := true
+TW_USE_NEW_MTP := true
 TW_HAS_USB_OTG := true
 TW_HAS_MTP := true
 TW_MTP_DEVICE := /dev/mtp_usb
