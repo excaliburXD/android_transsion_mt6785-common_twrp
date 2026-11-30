@@ -15,9 +15,11 @@ on early-fs
     start vold
 
 on late-fs
+    # Wait for Keymaster
+    exec_start wait_for_keymaster
+
     # Mount RW partitions which need run fsck
-    mount_all /first_stage_ramdisk/fstab.mt6785 --late
-    mount_all /first_stage_ramdisk/fstab.emmc --late
+    mount_all /first_stage_ramdisk/fstab.${ro.boot.hardware.platform} --late
 
 on fs
     mkdir /mnt/vendor/persist 0771 root root
