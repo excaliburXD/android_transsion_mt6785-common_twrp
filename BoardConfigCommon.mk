@@ -158,7 +158,7 @@ TW_EXCLUDE_ENCRYPTED_BACKUPS := false
 
 # TWRP Configuration
 TW_THEME := portrait_hdpi
-TW_DEFAULT_LANGUAGE := en
+TW_DEFAULT_LANGUAGE := id
 TW_EXTRA_LANGUAGES := false
 TW_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
 TW_DEFAULT_BRIGHTNESS := 1200
