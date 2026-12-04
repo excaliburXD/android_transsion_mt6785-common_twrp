@@ -17,14 +17,17 @@ TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_ABI2 := 
 TARGET_CPU_VARIANT := generic
-TARGET_CPU_VARIANT_RUNTIME := cortex-a53
+TARGET_CPU_VARIANT_RUNTIME := cortex-a55
 
-TARGET_2ND_ARCH := arm
-TARGET_2ND_ARCH_VARIANT := armv7-a-neon
-TARGET_2ND_CPU_ABI := armeabi-v7a
-TARGET_2ND_CPU_ABI2 := armeabi
-TARGET_2ND_CPU_VARIANT := generic
-TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a53
+# 64-bit recovery only: device recovery/vendor payload is arm64.
+# Omitting the secondary 32-bit target reduces unnecessary recovery build payload.
+
+# TARGET_2ND_ARCH := arm
+# TARGET_2ND_ARCH_VARIANT := armv7-a-neon
+# TARGET_2ND_CPU_ABI := armeabi-v7a
+# TARGET_2ND_CPU_ABI2 := armeabi
+# TARGET_2ND_CPU_VARIANT := generic
+# TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a53
 
 TARGET_USES_64_BIT_BINDER := true
 ENABLE_CPUSETS := true
@@ -133,9 +136,9 @@ TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
 TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true
 TW_INCLUDE_FBE_METADATA_DECRYPT := true
-# TW_USE_FSCRYPT_POLICY := 2
+TW_USE_FSCRYPT_POLICY := 2
 TW_PREPARE_DATA_MEDIA_EARLY := true
-# TW_FORCE_KEYMASTER_VER := true
+TW_FORCE_KEYMASTER_VER := true
 
 # Security Patch & Build Info
 PLATFORM_SECURITY_PATCH := 2127-12-31
@@ -159,7 +162,6 @@ TW_EXCLUDE_PYTHON := true
 TW_EXCLUDE_TWRPAPP := true
 
 # TWRP Configuration
-TW_THEME := portrait_hdpi
 TARGET_SCREEN_WIDTH := 1080
 TARGET_SCREEN_HEIGHT := 2460
 TW_DEFAULT_LANGUAGE := en
